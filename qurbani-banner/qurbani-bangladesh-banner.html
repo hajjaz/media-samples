@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qurbani Bangladesh 2026 – Hope in Every Smile</title>
+
+  <!--
+    PRINT SPECIFICATIONS
+    ─────────────────────────────────────────────
+    Banner size  : 60 cm × 160 cm  (standard X-banner)
+    Resolution   : 150 dpi minimum for print
+    Bleed        : add 3 mm on all sides when sending to printer
+    Color mode   : CMYK  (convert before printing)
+    ─────────────────────────────────────────────
+    To generate a print-ready file:
+      1. Open this file in Chrome
+      2. Press Ctrl+Shift+P → "Print"
+      3. Set paper = Custom (60 cm × 160 cm), margins = None
+      4. Save as PDF
+    ─────────────────────────────────────────────
+    PHOTO PLACEHOLDERS → Replace the colored boxes labelled
+    [PHOTO 1], [PHOTO 2], [PHOTO 3] with your real images.
+    Recommended size per photo: 500 × 650 px minimum.
+    ─────────────────────────────────────────────
+    QR CODE → Currently points to hopeineverysmile.org/donate
+    Update the ?data= URL in the <img> src below to your exact
+    Bangladesh donation page link before printing.
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & root ─────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-deep  : #005A3C;
+      --green-mid   : #007A52;
+      --green-light : #00A86B;
+      --gold        : #F2B200;
+      --gold-light  : #FFD84D;
+      --red-bd      : #D01A2A;
+      --white       : #FFFFFF;
+      --off-white   : #F9F5EC;
+      --text-dark   : #1A1A1A;
+      --text-mid    : #444444;
+    }
+
+    body {
+      background: #2a2a2a;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 20px;
+      min-height: 100vh;
+    }
+
+    /* ── Banner shell ─────────────────────────────── */
+    .banner {
+      width: 600px;       /* screen preview — maps to 60 cm at print */
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      font-family: 'Noto Sans Bengali', 'Poppins', sans-serif;
+    }
+
+    /* ── Utility ──────────────────────────────────── */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ═══════════════════════════════════════════════
+       1. TOP STRIPE
+    ═══════════════════════════════════════════════ */
+    .stripe-top {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green-deep)  0px, var(--green-deep)  15px,
+        var(--gold)        15px, var(--gold)        30px,
+        var(--red-bd)      30px, var(--red-bd)      45px,
+        var(--gold)        45px, var(--gold)        60px
+      );
+    }
+
+    /* ═══════════════════════════════════════════════
+       2. HEADER — logo + org name + Bismillah
+    ═══════════════════════════════════════════════ */
+    .header {
+      background: linear-gradient(160deg, var(--green-deep) 0%, #003D28 100%);
+      padding: 28px 30px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric trellis background */
+    .header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    /* Decorative arc */
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: 50%;
+      transform: translateX(-50%);
+      width: 120%; height: 60px;
+      background: var(--white);
+      border-radius: 50%;
+    }
+
+    .logo-wrap {
+      position: relative; z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-circle {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #E6A200 100%);
+      border: 4px solid rgba(255,255,255,0.9);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .org-name-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .org-name-bn {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 1px;
+    }
+
+    .header-rule {
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 6px auto 10px;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 32px;
+      color: var(--gold-light);
+      text-align: center;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .bismillah-trans {
+      font-size: 11px;
+      color: rgba(255,255,255,0.55);
+      font-family: 'Poppins', sans-serif;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════
+       3. HERO — Main Title
+    ═══════════════════════════════════════════════ */
+    .hero {
+      background: var(--off-white);
+      padding: 42px 30px 20px;   /* extra top to clear the arc */
+      text-align: center;
+      position: relative;
+    }
+
+    .eid-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-bd);
+      color: var(--white);
+      padding: 5px 18px;
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(208,26,42,0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-title-bn {
+      font-size: 78px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(160deg, var(--green-deep), var(--green-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: var(--gold);
+      margin-top: -6px;
+      text-shadow: none;
+    }
+
+    .year-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold) 0%, #E69500 100%);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 6px 30px;
+      border-radius: 40px;
+      margin: 10px 0 0;
+      box-shadow: 0 6px 18px rgba(242,178,0,0.45);
+      letter-spacing: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       4. BANGLADESH ANNOUNCEMENT BAR
+    ═══════════════════════════════════════════════ */
+    .announcement {
+      background: linear-gradient(135deg, var(--green-deep), #004030);
+      padding: 16px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .announcement::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent, transparent 10px,
+        rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px
+      );
+    }
+
+    .ann-main {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-light);
+      position: relative; z-index: 1;
+    }
+
+    .ann-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+      margin-top: 4px;
+      font-family: 'Poppins', sans-serif;
+      position: relative; z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════════════
+       5. JOURNEY TIMELINE
+    ═══════════════════════════════════════════════ */
+    .journey {
+      background: var(--white);
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--off-white);
+    }
+
+    .journey-label {
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: var(--text-mid);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-right: 12px;
+    }
+
+    .j-step {
+      text-align: center;
+      padding: 4px 10px;
+    }
+
+    .j-step .j-flag  { font-size: 26px; line-height: 1; }
+    .j-step .j-name  { font-size: 11px; font-weight: 700; color: var(--text-dark); margin-top: 2px; }
+    .j-step .j-year  { font-size: 9px; color: #999; font-family: 'Poppins', sans-serif; }
+
+    .j-step.new .j-flag  { font-size: 32px; }
+    .j-step.new .j-name  { font-size: 13px; color: var(--green-deep); font-weight: 800; }
+    .j-step.new .j-year  { font-size: 10px; color: var(--gold); font-weight: 700; font-family: 'Poppins', sans-serif; }
+
+    .j-arrow {
+      font-size: 20px;
+      color: var(--green-mid);
+      font-weight: 900;
+      margin: 0 2px;
+      align-self: center;
+      padding-bottom: 14px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       6. ACTIVITIES — photo cards
+    ═══════════════════════════════════════════════ */
+    .act-header {
+      background: linear-gradient(135deg, #007A52, #005A3C);
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    .act-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .act-header p {
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+      letter-spacing: 1px;
+    }
+
+    .photos-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px;
+      background: #f0f0f0;
+    }
+
+    .photo-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid var(--green-mid);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+
+    /* PHOTO PLACEHOLDER — replace .photo-placeholder img with a real <img> */
+    .photo-placeholder {
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder.elder  { background: linear-gradient(160deg, #D7EED7, #B2D8B2); }
+    .photo-placeholder.student{ background: linear-gradient(160deg, #D7E8F5, #B2CEE8); }
+    .photo-placeholder.quran  { background: linear-gradient(160deg, #FDF3D0, #F7E4A0); }
+
+    .ph-label-top {
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.35);
+      color: var(--white);
+      font-size: 8px;
+      font-family: 'Poppins', sans-serif;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .photo-card-label {
+      background: var(--green-deep);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .photo-card-label small {
+      display: block;
+      color: rgba(255,255,255,0.7);
+      font-size: 9px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+    }
+
+    /* ═══════════════════════════════════════════════
+       7. KEY MESSAGES
+    ═══════════════════════════════════════════════ */
+    .messages {
+      background: linear-gradient(180deg, #FFFBF0 0%, #FFF8E0 100%);
+      padding: 16px 18px 12px;
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .msg-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green-deep);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .msg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .msg-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 9px 10px;
+      border-left: 4px solid var(--green-mid);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .msg-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .msg-text { font-size: 11.5px; color: var(--text-dark); line-height: 1.45; }
+    .msg-text strong { color: var(--green-deep); }
+
+    /* ═══════════════════════════════════════════════
+       8. AYAH SECTION
+    ═══════════════════════════════════════════════ */
+    .ayah-section {
+      background: linear-gradient(135deg, #004D36, #003828);
+      padding: 16px 30px;
+      text-align: center;
+    }
+
+    .ayah-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      line-height: 1.8;
+    }
+
+    .ayah-trans {
+      font-size: 11.5px;
+      font-style: italic;
+      color: rgba(255,255,255,0.75);
+      font-family: 'Poppins', sans-serif;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .ayah-ref {
+      font-size: 10px;
+      color: var(--gold);
+      font-family: 'Poppins', sans-serif;
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       9. CTA + QR CODE
+    ═══════════════════════════════════════════════ */
+    .cta {
+      background: linear-gradient(160deg, var(--green-deep) 0%, #003020 100%);
+      padding: 22px 28px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 15% 50%, rgba(242,178,0,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 85% 50%, rgba(242,178,0,0.08) 0%, transparent 60%);
+    }
+
+    .cta-heading {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold-light);
+      position: relative; z-index: 1;
+    }
+
+    .cta-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      margin: 4px 0 18px;
+      font-family: 'Poppins', sans-serif;
+      position: relative; z-index: 1;
+    }
+
+    .qr-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative; z-index: 1;
+    }
+
+    .qr-box {
+      background: var(--white);
+      padding: 10px;
+      border-radius: 14px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+      flex-shrink: 0;
+    }
+
+    .qr-box img {
+      display: block;
+      width: 130px;
+      height: 130px;
+      border-radius: 6px;
+    }
+
+    .qr-details {
+      text-align: left;
+    }
+
+    .qr-scan-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .qr-url-text {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Poppins', sans-serif;
+      word-break: break-all;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold) 0%, #E69500 100%);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 22px;
+      border-radius: 30px;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(242,178,0,0.4);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ═══════════════════════════════════════════════
+       10. FOOTER
+    ═══════════════════════════════════════════════ */
+    .footer {
+      background: #0F0F0F;
+      padding: 14px 25px 12px;
+      text-align: center;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .footer-logo-icon { font-size: 26px; }
+
+    .footer-org {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .footer-url {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .footer-tagline {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      margin: 5px 0 4px;
+    }
+
+    .footer-socials {
+      font-size: 10.5px;
+      font-family: 'Poppins', sans-serif;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── Bottom stripe ─ */
+    .stripe-bottom {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red-bd)      0px,  var(--red-bd)      15px,
+        var(--gold)        15px, var(--gold)        30px,
+        var(--green-deep)  30px, var(--green-deep)  45px,
+        var(--gold)        45px, var(--gold)        60px
+      );
+    }
+
+    /* ═══════════════════════════════════════════════
+       DECORATIVE SEPARATORS
+    ═══════════════════════════════════════════════ */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 20px;
+      background: var(--white);
+      gap: 8px;
+    }
+
+    .ornament-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #ccc, transparent); }
+    .ornament-diamond { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+    .ornament-center { font-size: 18px; color: var(--gold); }
+
+  </style>
+</head>
+<body>
+
+<div class="banner" role="main" aria-label="Qurbani Bangladesh 2026 – Hope in Every Smile X-Banner">
+
+  <!-- ── 1. TOP STRIPE ──────────────────────────── -->
+  <div class="stripe-top" aria-hidden="true"></div>
+
+  <!-- ── 2. HEADER ─────────────────────────────── -->
+  <header class="header">
+    <div class="logo-wrap">
+      <div class="logo-circle" aria-hidden="true">😊</div>
+      <div class="org-name-en">Hope in Every Smile</div>
+      <div class="org-name-bn">প্রতিটি হাসিতে আশার আলো</div>
+      <div class="header-rule"></div>
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="bismillah-trans">In the name of Allah, the Most Gracious, the Most Merciful</div>
+    </div>
+  </header>
+
+  <!-- ── 3. HERO ────────────────────────────────── -->
+  <section class="hero">
+    <div class="eid-badge">
+      <span>🌙</span>
+      <span>ঈদুল আযহা ২০২৬ &nbsp;·&nbsp; EID AL-ADHA 2026</span>
+    </div>
+
+    <div class="hero-title-bn">কুরবানি</div>
+    <div class="hero-title-en">QURBANI</div>
+    <div class="year-pill">🇧🇩 বাংলাদেশ ২০২৬</div>
+  </section>
+
+  <!-- ── 4. ANNOUNCEMENT BAR ───────────────────── -->
+  <div class="announcement">
+    <div class="ann-main">🎉 এবার প্রথমবারের মতো বাংলাদেশে কুরবানি!</div>
+    <div class="ann-sub">For the first time, bringing Qurbani to Bangladesh's doorstep</div>
+  </div>
+
+  <!-- ── 5. JOURNEY TIMELINE ───────────────────── -->
+  <div class="journey">
+    <span class="journey-label">আমাদের যাত্রা</span>
+
+    <div class="j-step">
+      <div class="j-flag">🇵🇸</div>
+      <div class="j-name">গাজা</div>
+      <div class="j-year">২০২২–২০২৪</div>
+    </div>
+
+    <div class="j-arrow">›</div>
+
+    <div class="j-step">
+      <div class="j-flag">🇪🇬</div>
+      <div class="j-name">মিশর</div>
+      <div class="j-year">২০২৩–২০২৪</div>
+    </div>
+
+    <div class="j-arrow">›</div>
+
+    <div class="j-step new">
+      <div class="j-flag">🇧🇩</div>
+      <div class="j-name">বাংলাদেশ</div>
+      <div class="j-year">✨ ২০২৬ — নতুন!</div>
+    </div>
+  </div>
+
+  <!-- ornament -->
+  <div class="ornament" aria-hidden="true">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-center">❋</span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <!-- ── 6. ACTIVITIES ─────────────────────────── -->
+  <div class="act-header">
+    <h2>আমাদের কার্যক্রম — Our Activities</h2>
+    <p>SERVING COMMUNITIES ACROSS THE GLOBE</p>
+  </div>
+
+  <div class="photos-row" role="list">
+
+    <!-- PHOTO 1: Elderly Support
+         ↓ Replace the div.photo-placeholder with:
+           <img src="your-elderly-photo.jpg" alt="Elderly Support" style="width:100%;aspect-ratio:3/4;object-fit:cover;">
+    -->
+    <div class="photo-card" role="listitem">
+      <div class="photo-placeholder elder">
+        <span class="ph-label-top">[ REPLACE WITH PHOTO ]</span>
+        <span style="font-size:52px;">👴🏽</span>
+        <span style="font-size:52px;">👵🏽</span>
+      </div>
+      <div class="photo-card-label">
+        বয়োজ্যেষ্ঠদের সহায়তা
+        <small>Elderly Support</small>
+      </div>
+    </div>
+
+    <!-- PHOTO 2: Student Aid
+         ↓ Replace div.photo-placeholder with your student photo
+    -->
+    <div class="photo-card" role="listitem">
+      <div class="photo-placeholder student">
+        <span class="ph-label-top">[ REPLACE WITH PHOTO ]</span>
+        <span style="font-size:52px;">📚</span>
+        <span style="font-size:52px;">🎓</span>
+      </div>
+      <div class="photo-card-label">
+        শিক্ষার্থী সহায়তা
+        <small>Student Aid</small>
+      </div>
+    </div>
+
+    <!-- PHOTO 3: Quran Distribution
+         ↓ Replace div.photo-placeholder with your Quran donation photo
+    -->
+    <div class="photo-card" role="listitem">
+      <div class="photo-placeholder quran">
+        <span class="ph-label-top">[ REPLACE WITH PHOTO ]</span>
+        <span style="font-size:52px;">📖</span>
+        <span style="font-size:52px;">🕌</span>
+      </div>
+      <div class="photo-card-label">
+        কুরআন বিতরণ
+        <small>Quran Distribution</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 7. KEY MESSAGES ───────────────────────── -->
+  <div class="messages">
+    <div class="msg-title">🐄 কুরবানিতে আপনার অংশীদারিত্ব নিন</div>
+    <div class="msg-grid">
+
+      <div class="msg-item">
+        <span class="msg-icon">🤲</span>
+        <div class="msg-text">আপনার কুরবানি <strong>সুবিধাবঞ্চিত পরিবারের</strong> দরজায় পৌঁছাবে</div>
+      </div>
+
+      <div class="msg-item">
+        <span class="msg-icon">✅</span>
+        <div class="msg-text"><strong>১০০% আমানতদার</strong> — প্রতিটি টাকা সরাসরি হকদারদের কাছে</div>
+      </div>
+
+      <div class="msg-item">
+        <span class="msg-icon">🏡</span>
+        <div class="msg-text"><strong>দরিদ্র পরিবার</strong> এই ঈদে কুরবানির মাংস পাবে</div>
+      </div>
+
+      <div class="msg-item">
+        <span class="msg-icon">🌍</span>
+        <div class="msg-text">গাজা ও মিশরে সফল অভিজ্ঞতার পর <strong>এবার বাংলাদেশ</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 8. QUR'ANIC AYAH ──────────────────────── -->
+  <div class="ayah-section">
+    <div class="ayah-arabic">لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ</div>
+    <div class="ayah-trans">"You will never attain righteousness until you spend<br>from that which you love."</div>
+    <div class="ayah-ref">— Surah Āl-ʿImrān (3:92)</div>
+  </div>
+
+  <!-- ── 9. CTA + QR CODE ──────────────────────── -->
+  <section class="cta">
+    <div class="cta-heading">এখনই দান করুন 💚</div>
+    <div class="cta-sub">
+      নিচের QR কোড স্ক্যান করুন এবং সরাসরি বাংলাদেশ ডোনেশন পেজে যান<br>
+      Scan the QR code to donate via the Bangladesh page
+    </div>
+
+    <div class="qr-row">
+      <div class="qr-box">
+        <!--
+          QR code is generated live from qrserver.com.
+          ─────────────────────────────────────────────
+          UPDATE before printing:
+          Replace the ?data= value with your exact
+          Bangladesh donation page URL, e.g.:
+          ?data=https://hopeineverysmile.org/donate/bangladesh
+        -->
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&color=005A3C&bgcolor=FFFFFF&qzone=1&data=https://hopeineverysmile.org/donate"
+          alt="Scan QR code to donate for Qurbani Bangladesh 2026"
+          width="130"
+          height="130"
+        >
+      </div>
+
+      <div class="qr-details">
+        <div class="qr-scan-label">📱 QR স্ক্যান করুন</div>
+        <div class="qr-url-text">
+          hopeineverysmile.org<br>/donate
+        </div>
+        <div class="donate-btn">দান করুন &nbsp;→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 10. FOOTER ─────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-logo-row">
+      <span class="footer-logo-icon">😊</span>
+      <div>
+        <div class="footer-org">Hope in Every Smile</div>
+        <div class="footer-url">hopeineverysmile.org</div>
+      </div>
+    </div>
+    <div class="footer-tagline">প্রতিটি হাসিতে আশার আলো ছড়িয়ে দেওয়াই আমাদের লক্ষ্য</div>
+    <div class="footer-socials">📘 /hopeineverysmile &nbsp;|&nbsp; 📸 @hopeineverysmile &nbsp;|&nbsp; 🐦 @hopeeverysmile</div>
+  </footer>
+
+  <!-- ── BOTTOM STRIPE ──────────────────────────── -->
+  <div class="stripe-bottom" aria-hidden="true"></div>
+
+</div><!-- /.banner -->
+
+</body>
+</html>
